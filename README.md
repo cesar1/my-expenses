@@ -1,5 +1,7 @@
 # Expense Tracker
 
+> **Archived (December 2026).** This was a portfolio project. The live deployment has been shut down and its AWS resources destroyed; the repository is kept read-only as a record of the work. Everything below describes the system as it ran. The app still runs locally — see [Getting Started](#getting-started).
+
 A lightweight personal finance web app built with Flask and SQLite. Track your daily spending by adding, editing, and deleting expenses — organized by category with a live running total.
 
 ## Features
@@ -97,7 +99,7 @@ python -m pytest tests/ -v
 
 ## Deployment
 
-The app runs in Docker on an AWS EC2 instance, as two containers defined in `docker-compose.yml`:
+The app ran in Docker on an AWS EC2 instance, as two containers defined in `docker-compose.yml`:
 
 - **`app`** — gunicorn serving the Flask app on port 5000, not published to the host
 - **`nginx`** — reverse proxy publishing port 80, config in `deploy/nginx.docker.conf`
@@ -137,7 +139,7 @@ Jenkins is configured as code (JCasC) rather than through the UI, so the control
 
 Terraform in [`infra/`](infra/) describes the AWS resources the app runs on — EC2 instance, Elastic IP, security group, IAM role for SSM access, and a Data Lifecycle Manager policy for daily EBS snapshots. It never touches application code or the database.
 
-> **Note:** the Terraform state is currently out of date with respect to the running infrastructure, which was rebuilt by hand during the Docker migration. See `infra/README.md` and the outstanding items in `deploy/DOCKER-RESTORE.md` before running `terraform apply`.
+> **Note:** after the Docker migration the hand-built box was adopted back into Terraform with `import` blocks (see `infra/imports.tf`). In December 2026 the whole stack — including the `infra/bootstrap` state bucket and lock table — was destroyed with `terraform destroy` when the project was retired.
 
 ## License
 

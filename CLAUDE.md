@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Status: retired (2026-12-02)
+
+The app is sunset and the repo is archived. **Nothing below is running.** All AWS resources were destroyed on 2026-12-02: the instance, data volume, Elastic IP, security group, IAM roles, DLM policy, every EBS snapshot, and the `infra/bootstrap` state bucket and lock table. There is no Terraform state anywhere; `terraform plan` in `infra/` would need a new backend and would propose creating everything from scratch. The Deployment, CI/CD and Infrastructure sections below are a historical record of how it ran. `prevent_destroy` was set to `false` only for the destroy run and is left `true` in the committed module.
+
 ## Commands
 
 ```bash
